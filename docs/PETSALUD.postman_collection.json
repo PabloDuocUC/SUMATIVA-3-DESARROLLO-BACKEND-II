@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "PETSALUD API - HATEOAS",
+    "name": "PETSALUD",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -34,7 +34,7 @@
   ],
   "item": [
     {
-      "name": "GET /api/citas",
+      "name": "Listar citas",
       "event": [
         {
           "listen": "test",
@@ -64,7 +64,7 @@
       }
     },
     {
-      "name": "GET /api/citas/{id}",
+      "name": "Ver cita",
       "event": [
         {
           "listen": "test",
@@ -97,7 +97,7 @@
       }
     },
     {
-      "name": "POST /api/citas",
+      "name": "Crear cita",
       "event": [
         {
           "listen": "test",
@@ -147,7 +147,7 @@
       }
     },
     {
-      "name": "GET /api/ventas",
+      "name": "Listar ventas",
       "event": [
         {
           "listen": "test",
@@ -176,7 +176,7 @@
       }
     },
     {
-      "name": "GET /api/ventas/{id}",
+      "name": "Ver venta",
       "event": [
         {
           "listen": "test",
@@ -208,7 +208,7 @@
       }
     },
     {
-      "name": "GET /api/expedientes",
+      "name": "Listar expedientes",
       "event": [
         {
           "listen": "test",
@@ -237,7 +237,7 @@
       }
     },
     {
-      "name": "GET /api/mascotas/{id}",
+      "name": "Ver mascota",
       "event": [
         {
           "listen": "test",
@@ -268,7 +268,7 @@
       }
     },
     {
-      "name": "GET /api/citas/{id} inexistente",
+      "name": "Cita inexistente",
       "event": [
         {
           "listen": "test",
