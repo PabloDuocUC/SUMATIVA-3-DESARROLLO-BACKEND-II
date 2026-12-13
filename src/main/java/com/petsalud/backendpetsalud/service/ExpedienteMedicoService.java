@@ -7,6 +7,7 @@ import java.util.Optional;
 
 public interface ExpedienteMedicoService {
     ExpedienteMedico agregarRegistro(Long mascotaId, Long veterinarioId, ExpedienteMedico registro);
+    List<ExpedienteMedico> listarTodosLosRegistros();
     Optional<ExpedienteMedico> obtenerRegistroPorId(Long id);
     List<ExpedienteMedico> listarRegistrosPorMascota(Long mascotaId);
     void eliminarRegistro(Long id);
