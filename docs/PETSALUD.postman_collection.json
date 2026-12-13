@@ -1,0 +1,300 @@
+{
+  "info": {
+    "name": "PETSALUD API - HATEOAS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{usuario}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{clave}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "usuario",
+      "value": "vet@petsalud.cl"
+    },
+    {
+      "key": "clave",
+      "value": "1234"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /api/citas",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Lista con _embedded\", () => pm.expect(pm.response.json()._embedded.citaList).to.be.an(\"array\"));",
+              "pm.test(\"Enlace self\", () => pm.expect(pm.response.json()._links[\"self\"]).to.exist);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/citas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "citas"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /api/citas/{id}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\", () => pm.expect(pm.response.json()._links[\"self\"]).to.exist);",
+              "pm.test(\"Enlace mascota\", () => pm.expect(pm.response.json()._links[\"mascota\"]).to.exist);",
+              "pm.test(\"Enlace expedientes\", () => pm.expect(pm.response.json()._links[\"expedientes\"]).to.exist);",
+              "pm.test(\"Enlace actualizar-estado\", () => pm.expect(pm.response.json()._links[\"actualizar-estado\"]).to.exist);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/citas/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "citas",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST /api/citas",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Header Location\", () => pm.response.to.have.header(\"Location\"));",
+              "pm.test(\"Estado Agendada\", () => pm.expect(pm.response.json().estado).to.eql(\"Agendada\"));",
+              "pm.test(\"Enlace self\", () => pm.expect(pm.response.json()._links[\"self\"]).to.exist);",
+              "pm.test(\"Enlace mascota\", () => pm.expect(pm.response.json()._links[\"mascota\"]).to.exist);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/citas?mascotaId=2&veterinarioId=2&fechaHora=2026-12-28T09:00:00&motivo=Vacuna",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "citas"
+          ],
+          "query": [
+            {
+              "key": "mascotaId",
+              "value": "2"
+            },
+            {
+              "key": "veterinarioId",
+              "value": "2"
+            },
+            {
+              "key": "fechaHora",
+              "value": "2026-12-28T09:00:00"
+            },
+            {
+              "key": "motivo",
+              "value": "Vacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /api/ventas",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\", () => pm.expect(pm.response.json()._links[\"self\"]).to.exist);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/ventas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ventas"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /api/ventas/{id}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Un enlace por producto\", () => pm.expect(pm.response.json()._links.productos).to.have.lengthOf(2));",
+              "pm.test(\"Enlace self\", () => pm.expect(pm.response.json()._links[\"self\"]).to.exist);",
+              "pm.test(\"Enlace ventas-usuario\", () => pm.expect(pm.response.json()._links[\"ventas-usuario\"]).to.exist);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/ventas/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ventas",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /api/expedientes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Expediente enlaza mascota\", () => pm.expect(pm.response.json()._embedded.expedienteMedicoList[0]._links.mascota).to.exist);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/expedientes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "expedientes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /api/mascotas/{id}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Enlace citas\", () => pm.expect(pm.response.json()._links[\"citas\"]).to.exist);",
+              "pm.test(\"Enlace expedientes\", () => pm.expect(pm.response.json()._links[\"expedientes\"]).to.exist);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/mascotas/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "mascotas",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /api/citas/{id} inexistente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/citas/999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "citas",
+            "999"
+          ]
+        }
+      }
+    }
+  ]
+}
