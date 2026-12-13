@@ -27,9 +27,13 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf
                         .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                        // la API es stateless con Basic Auth, no usa cookies de sesion
+                        .ignoringRequestMatchers("/api/**")
                 )
                 .authorizeRequests(auth -> auth
                         .requestMatchers("/api/usuarios/registro", "/api/login").permitAll()
+                        // documentacion publica
+                        .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/api/admin/**").hasAuthority("ADMIN")
                         .requestMatchers("/api/veterinario/**").hasAnyAuthority("VETERINARIO", "ADMIN")
                         .anyRequest().authenticated()
